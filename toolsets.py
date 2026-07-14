@@ -67,6 +67,9 @@ _HERMES_CORE_TOOLS = [
     "cronjob",
     # Home Assistant smart home control (gated on HASS_TOKEN via check_fn)
     "ha_list_entities", "ha_get_state", "ha_list_services", "ha_call_service",
+    # e-arveldaja / e-Financials accounting API (gated on EARVELDAJA_API_* env vars)
+    "earveldaja_api_request", "earveldaja_create_sales_invoice",
+    "earveldaja_create_client", "earveldaja_get_sales_invoice_pdf",
     # Kanban multi-agent coordination — only in schema when the agent is
     # spawned as a kanban worker (HERMES_KANBAN_TASK env set) or the current
     # profile explicitly enables the kanban toolset. Gated via check_fn in
@@ -187,6 +190,17 @@ TOOLSETS = {
         "includes": []
     },
     
+
+    "earveldaja": {
+        "description": "e-arveldaja / e-Financials API tools for clients and sales invoices",
+        "tools": [
+            "earveldaja_api_request",
+            "earveldaja_create_sales_invoice",
+            "earveldaja_create_client",
+            "earveldaja_get_sales_invoice_pdf",
+        ],
+        "includes": []
+    },
 
     "file": {
         "description": "File manipulation tools: read, write, patch (with fuzzy matching), and search (content + files)",
